@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
       const response = await authService.register(credentials);
       persistUser(response.data.user, response.data.token);
       showToast('success', response.message);
-      window.location.href = '/dashboard';
+      return response;
     } catch (error) {
       showToast('error', error.message || 'Registration failed');
       throw error;
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
       const response = await authService.login(credentials);
       persistUser(response.data.user, response.data.token);
       showToast('success', response.message);
-      window.location.href = '/dashboard';
+      return response;
     } catch (error) {
       showToast('error', error.message || 'Login failed');
       throw error;
@@ -53,7 +53,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('noteMakerToken');
     localStorage.removeItem('noteMakerUser');
     setAuthState({ user: null, token: null, loading: false });
-    window.location.href = '/login';
   };
 
   return (

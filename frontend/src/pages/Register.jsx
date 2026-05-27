@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/LoadingSpinner';
 
 const Register = () => {
+  const navigate = useNavigate();
   const { register } = useAuth();
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -18,6 +19,7 @@ const Register = () => {
 
     try {
       await register(formData);
+      navigate('/dashboard');
     } catch (error) {
       setSubmitting(false);
     }
